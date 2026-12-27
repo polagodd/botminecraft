@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+.env
+tests/.server/
+*.log
+tmp/
+.env.*
+!.env.example
+*.db
+*.db-*
+*.key

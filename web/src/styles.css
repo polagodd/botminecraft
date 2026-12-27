@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-canvas: #000000;
+  --color-panel: #0c0c0e;
+  --color-raised: #151518;
+  --color-hover: #1c1c20;
+  --color-line: #232327;
+  --color-line-strong: #36363c;
+  --color-ink: #ededef;
+  --color-soft: #a5a5ae;
+  --color-faint: #83838d;
+  --color-online: #3ecf5b;
+  --color-wait: #fbb315;
+  --color-danger: #f2555a;
+  --color-series: #338ced;
+  --animate-pop: pop 140ms cubic-bezier(.2,.8,.3,1);
+  --animate-fade: fade 140ms ease-out;
+  @keyframes pop { from { opacity: 0; transform: scale(.97) } }
+  @keyframes fade { from { opacity: 0 } }
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { color-scheme: dark; }
+  html, body, #root { height: 100%; }
+  body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  button:not(:disabled), [role="button"], [role="tab"], [role="menuitem"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-series); outline-offset: 2px; }
+  ::selection { background: #338ced66; }
+  * { scrollbar-width: thin; scrollbar-color: #36363c transparent; }
+}
+
+@utility pixelated { image-rendering: pixelated; }
+@utility nums { font-variant-numeric: tabular-nums; }
+
+/* Slot con el bisel del inventario del juego, llevado a grises oscuros. */
+.slot { background: #1b1b1f; box-shadow: inset 2px 2px 0 #0a0a0b, inset -2px -2px 0 #34343a; }
+.slot:hover { background: #27272c; }
+.slot[data-active="true"] { background: #2d2d33; outline: 2px solid var(--color-ink); outline-offset: -1px; }
+.slot[data-over="true"] { background: #1f3550; }
+.mc-window { background: #c6c6c6; color: #404040; border-radius: 4px; box-shadow: inset 3px 3px 0 #fff, inset -3px -3px 0 #555, 0 0 0 2px #000; }
+.mc-slot { background: #8b8b8b; box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff; }
+.mc-slot:hover, .mc-slot:focus-visible { background: #c5c5c5; }
+.mc-tooltip { background: #100010f2; border: 2px solid #2d0a63; border-radius: 4px; box-shadow: 0 0 0 1px #100010; }
+.log-line { content-visibility: auto; contain-intrinsic-size: auto 22px; }
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; } }
